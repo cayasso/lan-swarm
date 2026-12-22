@@ -1,0 +1,52 @@
+{
+  "name": "lan-swarm",
+  "version": "0.0.0",
+  "description": "Local network hyperswarm transport over Bonjour",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "mock.js"
+  ],
+  "imports": {
+    "#bonjour": {
+      "android": "bare-bonjour",
+      "darwin": "bare-bonjour",
+      "ios": "bare-bonjour",
+      "linux": "bare-bonjour",
+      "win32": "bare-bonjour",
+      "default": "./lib/unsupported.js"
+    }
+  },
+  "scripts": {
+    "format": "prettier --write . && lunte --fix",
+    "lint": "prettier --check . && lunte",
+    "test": "brittle-bare test/all.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cayasso/lan-swarm.git"
+  },
+  "author": "Holepunch",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/cayasso/lan-swarm/issues"
+  },
+  "homepage": "https://github.com/cayasso/lan-swarm#readme",
+  "dependencies": {
+    "@hyperswarm/secret-stream": "^6.9.2",
+    "b4a": "^1.9.0",
+    "bare-bonjour": "github:cayasso/bare-bonjour#4586e3c181fa5b92f583679db9a9fd5f45933f63",
+    "bare-events": "^2.9.2",
+    "hypercore-crypto": "^3.7.0",
+    "ready-resource": "^1.2.0",
+    "safety-catch": "^1.0.3",
+    "udx-native": "^1.22.0"
+  },
+  "devDependencies": {
+    "brittle": "^4.6.1",
+    "lunte": "^1.8.4",
+    "prettier": "^3.9.9",
+    "prettier-config-holepunch": "^2.0.0"
+  }
+}

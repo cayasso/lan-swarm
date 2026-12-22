@@ -1,0 +1,44 @@
+name: Integrate
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    name: Security
+    steps:
+      - uses: holepunchto/actions/security-base@d506e0e94a8b8f8284eefd8c7fb12a76116e0fd5 # v1
+  lint:
+    runs-on: ubuntu-latest
+    name: Lint
+    steps:
+      - uses: holepunchto/actions/node-base@d506e0e94a8b8f8284eefd8c7fb12a76116e0fd5 # v1
+        with:
+          allow-git: all # bare-bonjour pins its platform packages by commit
+      - run: npm run lint
+  test:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: macos-latest
+            platform: darwin
+          - os: windows-latest
+            platform: win32
+    runs-on: ${{ matrix.os }}
+    name: Test / ${{ matrix.platform }}
+    steps:
+      - uses: holepunchto/actions/bare-base@d506e0e94a8b8f8284eefd8c7fb12a76116e0fd5 # v1
+        with:
+          allow-git: all # bare-bonjour pins its platform packages by commit
+      - run: npm test
